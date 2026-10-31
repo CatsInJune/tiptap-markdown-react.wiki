@@ -4,6 +4,7 @@
 
 ## 1.9.x
 
+- **1.9.2** — 超大文档性能修复：emoji storage 按引用缓存（官方无缓存 getter 在事务路径反复重算）、目录扩展改为 `toc` / `onTocChange` 传入才注册（默认档不再为未开启的目录付每事务扫描税，直接读 `editor.storage.tableOfContents` 的宿主需传 `toc`）、目录回调 setState 微任务化。10–50 万字实测：默认档打字 P50 20 万字 32.3→11.8ms、50 万字 126.2→30.4ms；滚动 50 万字 83.4→16.7ms（12fps→满帧）；GC 后堆内存 -44%。数据见[性能与基准](Performance)
 - **1.9.1** — 列表项首块非段落不再崩溃（[issue #44](https://github.com/CatsInJune/tiptap-markdown-react/issues/44)：列表项第一个块是标题时 `Invalid content for node listItem` 整页崩溃；解析层降级为段落）
 - **1.9.0** — 历史版本面板（`<VersionHistoryPanel>`：快照预览、按周分组、版本对比、一键还原）
 
