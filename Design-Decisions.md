@@ -34,6 +34,18 @@ Tiptap 官方 UI 组件分免费与付费（[对照清单](https://github.com/Ca
 
 图片缩放/对齐/图注、段落样式没有 markdown 语法，但库不因此把所有内容 HTML 化：**只有该样式真的被设置时**才导出 `<img …>` / `<p style>`，未触碰的内容永远保持原生 markdown。这样 GitHub 等其他渲染器净化 `style` 时丢的是装饰，不是内容。详见[Markdown 往返规则](Markdown-Round-Trip)。
 
+## 工具栏显隐与点击能力分开
+
+按钮出不出现只看 `groups` 和 `hidden`，不看有没有上传、查找或历史回调。
+
+- 不传 `groups` 时用 `defaultToolbarGroups`。`hidden` 从这份默认清单里划掉内置 id。空组连分隔线一起消失。
+- 传了 `groups` 就整栏替换，顺序是拍平后的数组，组与组之间一条竖线。`{ more: [...] }` 是唯一的「更多」。
+- `image`、`search`、`history` 不在默认清单里。只传 `onImageUpload` / `onSearch` / `onHistory` 不会出现按钮。写进布局但没有回调时，按钮仍渲染，点击没有反应。
+- 下拉内部（标题级别、字号、对齐、编号格式、上下标）不能单独关，要关就关整颗按钮。
+- `showImport` / `showFullscreen` 已删除。全屏钩子是否生效，看解析后的布局里还有没有 `fullscreen`。
+
+已在 1.12.0 发布。复制走的 `groups` 不会自动获得以后新增的按钮；不传 `groups`、只用 `hidden` 的宿主会在默认清单更新时看到新按钮。
+
 ## UI 自绘、零 UI 框架
 
 工具栏、调色板、代码块、目录、表格手柄、链接浮层都是包内自绘（Radix primitives + 内联 SVG），主题通过 `--tmr-*` CSS 变量暴露；中英文 locale 内置，无 labels prop、无 Context provider。

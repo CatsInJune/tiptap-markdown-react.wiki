@@ -2,6 +2,11 @@
 
 按 npm 发布序列记录（0.12.0 起；更早版本见 `git log`）。描述摘自各版本的 release 提交标题。npm 上的完整版本号以 [npm](https://www.npmjs.com/package/tiptap-markdown-react?activeTab=versions) 为准。
 
+## 1.12.0 — 工具栏可编排，导入占位转圈不再卡住
+
+- 工具栏显隐只留 `groups` 和 `hidden`，删掉 `showImport` / `showFullscreen`。不传 `groups` 用 `defaultToolbarGroups`；`image`、`search`、`history` 不在默认清单里，只传回调不再出现按钮。传了 `groups` 整栏替换，`{ more: [...] }` 是唯一的「更多」。写进布局但没有回调时按钮仍在，点击无操作。**不兼容**：原来靠回调或 `showImport` / `showFullscreen` 控制按钮的宿主要改成 `groups` 或 `hidden`。
+- 导入占位改为 NodeView。进度更新只改百分比文字，转圈那一层 DOM 不再被拆掉重画（[issue #50](https://github.com/CatsInJune/tiptap-markdown-react/issues/50)）。
+
 ## 1.9.x
 
 - **1.9.2** — 超大文档性能修复：emoji storage 按引用缓存（官方无缓存 getter 在事务路径反复重算）、目录扩展改为 `toc` / `onTocChange` 传入才注册（默认档不再为未开启的目录付每事务扫描税，直接读 `editor.storage.tableOfContents` 的宿主需传 `toc`）、目录回调 setState 微任务化。10–50 万字实测：默认档打字 P50 20 万字 32.3→11.8ms、50 万字 126.2→30.4ms；滚动 50 万字 83.4→16.7ms（12fps→满帧）；GC 后堆内存 -44%。数据见[性能与基准](Performance)
