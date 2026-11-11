@@ -2,6 +2,20 @@
 
 按 npm 发布序列记录（0.12.0 起；更早版本见 `git log`）。描述摘自各版本的 release 提交标题。npm 上的完整版本号以 [npm](https://www.npmjs.com/package/tiptap-markdown-react?activeTab=versions) 为准。
 
+## 1.12.3 — 长文档打开历史版本不再卡住
+
+- 历史面板关着时不再序列化全文。打开后先显示选中版，差异空闲时补上，切换版本会取消上一次计算（[issue #55](https://github.com/CatsInJune/tiptap-markdown-react/issues/55)）。
+- 220 段、约 14 万字：两篇对比从 1.6–2.2 秒降到约 0.27 秒。原文相同不再解析；正文不同时只规范化快照一次。
+- 中文按词标出增删，不再按字。代码块、表格、图表仍整块比较。高亮画在选中版上，不再为对比另开一个编辑器。
+
+## 1.12.2 — 标点或符号包住的加粗不再露出星号
+
+- 中文标点或括号、书名号贴着 `**加粗**` 时，编辑器不再把星号当普通文字留下。
+
+## 1.12.1 — 有序列表空项再序列化时不再抛错
+
+- 空的有序列表项再走一遍序列化时不再抛错。
+
 ## 1.12.0 — 工具栏可编排，导入占位转圈不再卡住
 
 - 工具栏显隐只留 `groups` 和 `hidden`，删掉 `showImport` / `showFullscreen`。不传 `groups` 用 `defaultToolbarGroups`；`image`、`search`、`history` 不在默认清单里，只传回调不再出现按钮。传了 `groups` 整栏替换，`{ more: [...] }` 是唯一的「更多」。写进布局但没有回调时按钮仍在，点击无操作。**不兼容**：原来靠回调或 `showImport` / `showFullscreen` 控制按钮的宿主要改成 `groups` 或 `hidden`。
