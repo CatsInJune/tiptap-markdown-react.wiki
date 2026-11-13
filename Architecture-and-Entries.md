@@ -45,6 +45,6 @@ const { html, toc, ok, tocDegraded } = renderReportHtml(markdown);
 
 ## 库内结构速览
 
-- 编辑器组件 + 自绘 UI（工具栏、查找条、表格手柄、链接浮层、斜杠菜单）都在包内，通过 `--tmr-*` CSS 变量主题化；下拉/浮层用 Radix primitives，图标为内联 SVG
+- 编辑器组件 + 自绘 UI（工具栏、查找条、表格手柄、图片工具条、公式编辑、链接浮层、斜杠菜单）都在包内，通过 `--tmr-*` CSS 变量主题化；下拉/浮层用 Radix primitives，图标为内联 SVG
 - 大量能力是「导出的工具函数 + 命令」（`resetImageSize`、`setImageAlign`、`applyLink`、查找替换的命令面……），宿主可以只取命令、自绘 UI
-- 中英文 locale 内置，各可见组件各收一个 `locale` prop
+- 中英文文案内置；语言由 `<TiptapConfigProvider>` 统一提供，组件不再接受各自的 `locale`，也没有 `labels` prop

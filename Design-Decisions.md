@@ -61,4 +61,12 @@ Tiptap 官方 UI 组件分免费与付费（[对照清单](https://github.com/Ca
 
 ## UI 自绘、零 UI 框架
 
-工具栏、调色板、代码块、目录、表格手柄、链接浮层都是包内自绘（Radix primitives + 内联 SVG），主题通过 `--tmr-*` CSS 变量暴露；中英文 locale 内置，无 labels prop、无 Context provider。
+工具栏、调色板、代码块、目录、表格手柄、图片工具条、公式编辑、链接浮层都是包内自绘（Radix primitives + 内联 SVG），主题通过 `--tmr-*` CSS 变量暴露。中英文文案内置，语言由 `<TiptapConfigProvider>` 统一提供；组件不接受各自的 `locale`，也没有 `labels` prop。
+
+## 就地交互归编辑器，语言只有一个入口
+
+表格悬停手柄、图片工具条、公式点击编辑属于编辑器行为，随 `<MarkdownWysiwygEditor>` 挂载；`<EditorToolbar>` 只负责工具栏本身。这样没挂工具栏的宿主也有完整的就地编辑能力，同时不会出现两套手柄。
+
+语言是全局配置，不是单组件参数：外层 `<TiptapConfigProvider locale="zh">` 设置一次，编辑器、工具栏、预览、阅读页和就地交互统一切换。自建 Editor 管线未发布语言时，导出的就地组件回落到最近的 Provider；需要局部不同语言时，在子树再包一个 Provider。
+
+已在 1.20.0 发布；迁移说明见 [版本历史](Changelog)。

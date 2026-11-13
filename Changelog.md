@@ -2,6 +2,13 @@
 
 按 npm 发布序列记录（0.12.0 起；更早版本见 `git log`）。描述摘自各版本的 release 提交标题。npm 上的完整版本号以 [npm](https://www.npmjs.com/package/tiptap-markdown-react?activeTab=versions) 为准。
 
+## 1.20.0 — 就地交互归编辑器，语言统一走 TiptapConfigProvider
+
+- 表格悬停手柄、图片对齐 / 裁剪 / 图注工具条、公式点击编辑改由 `<MarkdownWysiwygEditor>` 挂载，不再依赖 `<EditorToolbar>`；没挂工具栏的宿主也能用，且不会出现两套手柄（[issue #60](https://github.com/CatsInJune/tiptap-markdown-react/issues/60)）。
+- 公式点击编辑改为每个编辑器自己的监听，修复多个编辑器同时存在时全局回调串台。
+- 新增 `<TiptapConfigProvider locale="zh">`：整棵组件树设置一次语言。**不兼容**：所有公开组件不再接受 `locale`；`TableHandles` / `ImageAlignTools` 不再接受 `labels`。自建 Editor 管线未发布语言时，导出的就地组件回落到最近的 Provider。
+- 删除无引用的 `ChartEditorPopover`、`chartEditable` 选项、对应 CSS 与文案字段。
+
 ## 1.12.3 — 长文档打开历史版本不再卡住
 
 - 历史面板关着时不再序列化全文。打开后先显示选中版，差异空闲时补上，切换版本会取消上一次计算（[issue #55](https://github.com/CatsInJune/tiptap-markdown-react/issues/55)）。
