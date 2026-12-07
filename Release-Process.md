@@ -9,14 +9,14 @@ npm run typecheck    # tsc --noEmit
 npm run build        # vite build + scripts/split-fonts.mjs 拆字体
 ```
 
-演示站点在 `site/`：交互 demo、文档站与性能基准（见[性能与基准](Performance)）。推送到 `main` 后自动部署到 GitHub Pages。
+文档站与交互演示位于 `site/`，基准测试见[性能与基准](Performance)。合并到 `main` 后，GitHub Pages 自动构建镜像。维护者通过[正式站发布工作流](https://github.com/CatsInJune/tiptap-markdown-react/actions/workflows/deploy-mdkit-production.yml)为 mdkit.cn 选择已通过 CI 的提交，并核对[线上版本清单](https://mdkit.cn/release.json)中的提交与发布编号。
 
-## 发版流程
+## npm 包发版流程
 
 1. **版本号只改 `package.json`**——README 的版本徽标与站点展示自动跟随，不要手工同步别处
 2. **release 提交放在 PR 的功能分支上**（`chore(release): x.y.z——摘要`），随 PR 一起合入 `main`
 3. 合并后在本地执行 `npm publish`（`prepublishOnly` 钩子会先跑 `build`）
-4. **不打 git tag、不发 GitHub Release**（已停用）；版本历史记录在 [Changelog](Changelog) 与 `git log --grep="chore(release)"`
+4. npm 包发布后可跳过打标签和创建 GitHub Release 的步骤，版本历史记录在 [Changelog](Changelog) 与 `git log --grep="chore(release)"`。正式站工作流生成的 `mdkit-*` 标签和 GitHub 预发布版本用于定位站点发布包。
 
 ## 依赖规则
 
@@ -29,7 +29,7 @@ npm run build        # vite build + scripts/split-fonts.mjs 拆字体
 | --- | --- |
 | [README](https://github.com/CatsInJune/tiptap-markdown-react#readme) | 快速上手 + 完整 API 表（英文） |
 | 本 Wiki | 深入文档：往返规则、架构、性能、设计决策（中文） |
-| [文档站](https://catsinjune.github.io/tiptap-markdown-react/) | 可交互 demo，推送 `main` 自动部署 |
+| [MDKit 文档站](https://mdkit.cn/) | 中文指南、交互演示、API 参考 |
 
 ## 测试约定
 

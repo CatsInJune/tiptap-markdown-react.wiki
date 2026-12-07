@@ -13,6 +13,6 @@
 **相关链接**
 
 - [README（上手与 API）](https://github.com/CatsInJune/tiptap-markdown-react#readme)
-- [文档站 demo](https://catsinjune.github.io/tiptap-markdown-react/)
+- [MDKit 中文文档](https://mdkit.cn/#/docs/quickstart)
 - [npm](https://www.npmjs.com/package/tiptap-markdown-react)
 - [问题反馈](https://github.com/CatsInJune/tiptap-markdown-react/issues)
